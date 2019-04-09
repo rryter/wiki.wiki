@@ -1,5 +1,3 @@
-# How to run the L14 testnet
-
 ## Install Parity
 
 TBD
