@@ -16,7 +16,7 @@ in the spec.json and nothing else has to be done to activate them.
 To run a parity node that connects and syncs to the L14 network start parity
 with
  
-`parity --chain spec.json --bootnodes BOOT_NODE`
+`parity --chain spec.json --bootnodes ENODE`
 
-where the [BOOT_NODE](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be retrieved from the l14 branch of the lukso-chain-spec repository.
+where the [ENODE](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be retrieved from the l14 branch of the lukso-chain-spec repository.
  
