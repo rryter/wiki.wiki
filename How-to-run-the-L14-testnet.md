@@ -18,7 +18,7 @@ with
 `
 BOOT_NODE=enode://5b0405981c0e7bb7da948f09193bc284ced90237706f28891cba10337bd7e8c55d3d16074bc3daa0b5853a273544845d906131da799ef714a372d6871c8c1305@35.242.184.135:30303`
 
-`parity --spec spec.json --bootnodes BOOT_NODE`
+`parity --chain spec.json --bootnodes BOOT_NODE`
 
 where spec.json has to be retrieved from the l14 branch of the lukso-chain-spec repository. You can find it [here](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json).
  
