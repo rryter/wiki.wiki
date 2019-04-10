@@ -1,7 +1,7 @@
 ## Install Parity
 
 Install a parity node as described [here](https://wiki.parity.io/Setup).
-L14 runs with the Constantinople transitions
+L14 runs with Constantinople transitions
 
 * eip145Transition
 * eip1052Transition
