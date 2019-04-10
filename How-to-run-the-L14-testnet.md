@@ -17,7 +17,5 @@ with
  
 `parity --chain spec.json --bootnodes BOOT_NODE`
 
-where the enode can be found [here](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt)
-
-where spec.json has to be retrieved from the l14 branch of the lukso-chain-spec repository. You can find it [here](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json).
+where the [BOOT_NODE](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be retrieved from the l14 branch of the lukso-chain-spec repository.
  
