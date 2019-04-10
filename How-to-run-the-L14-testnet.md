@@ -8,7 +8,8 @@ L14 runs with the Constantinople transitions
 * eip1283Transition
 * eip1014Transition
 
-Parity supports these transitions from version 2.2.7-stable.
+Parity supports these transitions from version _2.2.7-stable_. They are included
+in the spec.json and nothing else has to be done to activate them.
 
 ## Run with L14 chain spec
 
