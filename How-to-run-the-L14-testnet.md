@@ -15,5 +15,5 @@ Run your parity node and connect to the LUKSO L14 test network using:
  
 `$ parity --chain spec.json --bootnodes <ENODE>`
 
-where the [<ENODE>](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be downloaded from the [l14](https://github.com/lukso-network/lukso-chain-spec/) branch of the `lukso-chain-spec` repository.
+where the [<ENODE>](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be downloaded from the [l14](https://github.com/lukso-network/lukso-chain-spec/tree/l14) branch of the `lukso-chain-spec` repository.
  
