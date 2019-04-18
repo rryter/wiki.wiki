@@ -1,22 +1,19 @@
 ## Install Parity
 
-Install a parity node as described [here](https://wiki.parity.io/Setup).
-L14 runs with Constantinople transitions
+Install a parity node `> 2.2.7-stable` as described [here](https://wiki.parity.io/Setup).
+
+LUKSO L14 requires Constantinople transitions (included in parity > 2.2.7-stable):
 
 * eip145Transition
 * eip1052Transition
 * eip1283Transition
 * eip1014Transition
 
-Parity supports these transitions from version _2.2.7-stable_. They are included
-in the spec.json and nothing else has to be done to activate them.
+## Run with LUKSO L14 chain spec
 
-## Run with L14 chain spec
-
-To run a parity node that connects and syncs to the L14 network start parity
-with
+Run your parity node and connect to the LUKSO L14 test network using:
  
-`parity --chain spec.json --bootnodes ENODE`
+`$ parity --chain spec.json --bootnodes ENODE`
 
-where the [ENODE](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be retrieved from the l14 branch of the lukso-chain-spec repository.
+where the [ENODE](https://github.com/lukso-network/lukso-chain-spec/blob/l14/bootnodes.txt) and [spec.json](https://github.com/lukso-network/lukso-chain-spec/blob/l14/spec.json) have to be downloaded from the `l14` branch of the [*lukso-chain-spec* repository](https://github.com/lukso-network/lukso-chain-spec/).
  
