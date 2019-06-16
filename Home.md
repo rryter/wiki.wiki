@@ -4,7 +4,7 @@ The following pages give you information about the LUKSO test network.
 
 ### Testnet
 - [How to use Remix with POA](https://forum.poa.network/t/tutorial-deploying-your-dapp-to-poa-network/1804)
-- [How to run the L14 testnet](https://github.com/lukso-network/wiki/wiki/How-to-run-the-L14-testnet)
+- [How to run the L14 testnet](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node)
 - [Testnet Blockexplorer](https://blockscout.com/lukso/l14)
 - [Testnet Faucet](http://faucet.l14.lukso.network)
 - [Web3.js Documentation](https://web3js.readthedocs.io/en/1.0/)
