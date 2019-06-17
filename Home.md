@@ -55,12 +55,23 @@ The following apps require [MetaMask](https://chrome.google.com/webstore/detail/
 - [Ethereum Glossary](https://github.com/ethereum/wiki/wiki/Glossary)
 
 
-### Contribute
+## Contribute
 
-We created the [LIPS repositor](https://github.com/lukso-network/LIPs), which is following the guidelines of Ethereum's [EIP repository](https://github.com/ethereum/EIPs), but is specifically for smart contract standards and improvement proposals that are relevant to the LUKSO space.
+If you are a project that wants to build on LUKSO, or want to contribute to its development, feel free to join our [discord community](https://discord.gg/E2rJPP4) and get in touch with us!
+
+### LIPs and LRCs
+
+We created the [LIPS repository](https://github.com/lukso-network/LIPs), which is following the guidelines of Ethereum's [EIP repository](https://github.com/ethereum/EIPs), but is specifically for smart contract standards and improvement proposals that are relevant to the LUKSO space.
 
 If you want to start a standard discussion, please create an issue in the LIPs repository, using the format suggest [here](https://github.com/lukso-network/LIPs/blob/master/lip-X.md). When the proposal has enough support please create a pull request against the repository, to add your `eip-xxx.md` to the `LIPs` folder.
 
 LRC's, or LIP's should initially be in draft status, when added to the `LIPs` folder, and can later be improved using pull requests to the respective eip file.
 
+### Become a L14 validator
+
+We are currently not adding additional validators, but might open that up in the future again.
+
+### Contribute to the main net consensus algorithm
+
+You can help us get LUKSO of the ground, by contributing to the [Honey Badger BFT (HBBFT) consensus development](https://github.com/poanetwork/hbbft), that we are developing together with [POA.network](https://github.com/poanetwork). Feel free to [pick an issue](https://github.com/poanetwork/hbbft/issues) and join our [discord community](https://discord.gg/E2rJPP4).
 
