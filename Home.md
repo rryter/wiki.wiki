@@ -25,19 +25,17 @@ Not included compared to Ethereum mainnet:
 
 To build on L14 you can [run a on your own](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node), or connect to our RPC endoint directly: http://rpc.l14.lukso.network:8545.
 
-If you want to simply play around, you can follow [this guide](https://github.com/lukso-network/wiki/wiki/Playing-with-smart-contracts).
+If you want to simply play around, you can follow [the building on LUKSO guide](https://github.com/lukso-network/wiki/wiki/Building-on-LUKSO).
 
 Don't forget to get LYX in the [L14 faucet](http://faucet.l14.lukso.network).
 
 Links:
 
-- [Playing with smart contracts](https://github.com/lukso-network/wiki/wiki/Playing-with-smart-contracts)
+- [Building on LUKSO](https://github.com/lukso-network/wiki/wiki/Building-on-LUKSO)
 - [How to run the L14 testnet](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node)
-
 
 - [Testnet Blockexplorer](https://blockscout.com/lukso/l14)
 - [Testnet Faucet](http://faucet.l14.lukso.network)
-
 
 - [Solidity Documentation](https://solidity.readthedocs.io/en/latest/)
 - [Solidty Tutorials](https://ethereumbuilders.gitbooks.io/guide/content/en/solidity_tutorials.html)
