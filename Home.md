@@ -34,10 +34,13 @@ Links:
 - [Playing with smart contracts](https://github.com/lukso-network/wiki/wiki/Playing-with-smart-contracts)
 - [How to run the L14 testnet](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node)
 
+
 - [Testnet Blockexplorer](https://blockscout.com/lukso/l14)
 - [Testnet Faucet](http://faucet.l14.lukso.network)
 
+
 - [Solidity Documentation](https://solidity.readthedocs.io/en/latest/)
+- [Solidty Tutorials](https://ethereumbuilders.gitbooks.io/guide/content/en/solidity_tutorials.html)
 - [Web3.js Documentation](https://web3js.readthedocs.io/en/1.0/)
 
 ### L14 Validator Apps
@@ -74,4 +77,3 @@ We are currently not adding additional validators, but might open that up in the
 ### Contribute to the main net consensus algorithm
 
 You can help us get LUKSO of the ground, by contributing to the [Honey Badger BFT (HBBFT) consensus development](https://github.com/poanetwork/hbbft), that we are developing together with [POA.network](https://github.com/poanetwork). Feel free to [pick an issue](https://github.com/poanetwork/hbbft/issues) and join our [discord community](https://discord.gg/E2rJPP4).
-
