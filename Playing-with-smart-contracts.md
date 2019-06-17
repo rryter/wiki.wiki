@@ -14,7 +14,7 @@ This will allow you to program and deploy smart contracts, using the Remix inter
 
 ## Tutorials
 
-There are a number of tutorials which teach you the basics of Solidity, the most used EVM smart contract language.
+There are a number of tutorials which teach you the basics of [Solidity](http://solidity.readthedocs.io/en/latest/), the most used EVM smart contract language.
 Here are two that you can start with:
 
 - [EthereumBuilder's Solidity Tutorials](https://ethereumbuilders.gitbooks.io/guide/content/en/solidity_tutorials.html)
