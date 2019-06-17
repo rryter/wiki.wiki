@@ -24,7 +24,7 @@ You can find the documentation for Solidity [here](http://solidity.readthedocs.i
 
 ## Developer tools
 
-To develop DApps, you can use [web3.js](https://github.com/ethereum/web3.js/), the most comprehensive tool for developing DApps in JavaScript. You can fund the documentation [here](https://web3js.readthedocs.io/en/1.0/).
+To develop DApps, you can use [web3.js](https://github.com/ethereum/web3.js/), the most comprehensive tool for developing DApps in JavaScript. You can find the documentation [here](https://web3js.readthedocs.io/en/1.0/).
 
 ## Network information
 
