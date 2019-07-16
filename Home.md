@@ -24,7 +24,7 @@ Not included compared to Ethereum mainnet:
 
 ### Building on the "L14" testnet
 
-To build on L14 you can [run a on your own](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node), or connect to our RPC endoint directly: http://rpc.l14.lukso.network:8545.
+To build on L14 you can [run a node on your own](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node), or connect to our RPC endoint directly: http://rpc.l14.lukso.network:8545.
 
 If you want to simply play around, you can follow [the building on LUKSO guide](https://github.com/lukso-network/wiki/wiki/Building-on-LUKSO).
 
