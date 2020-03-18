@@ -44,3 +44,9 @@ Unlike Aura hbbft requires two phases per epoch, one phase of regular operation,
 * The [POSDAO contracts repository](https://github.com/poanetwork/posdao-contracts)
     * Use the `hbbft` branch
 * The Honey Badger BFT Parity [Test Network setup and testing](https://github.com/lab10-coop/honey-badger-testing) repository
+
+# Relevant Documents
+
+* [Parity + hbbft](https://hackmd.io/_Gg__CJCRleryPv8yxC8DA)
+* [Parity + hbbft + POSDAO](https://hackmd.io/xrFBrWiZRHGnZLHGO21y1A)
+            
