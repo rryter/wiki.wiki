@@ -80,7 +80,7 @@ Expected side-effects:
 
 Candidate validators detect that they are chosen into the pending validator set and start submitting "Parts" and "Acks" to the KeyGenHistory contract.
 
-Transition 2: Next Epoch Starts
+## Transition 2: Next Epoch Starts
 
 Triggered by: The Parity client when the hbbft engine has enough information to generate the threshold encryption keys.
 
