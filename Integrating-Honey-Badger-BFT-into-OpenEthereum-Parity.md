@@ -95,3 +95,18 @@ Cons:
     * The peer id is however available on call to on_consensus_packet()
 
 > For the initial test implementation extending the Client may be the most straight-forward approach, while down the line having a dedicated high-performance network communication library may be the optimal route.
+
+# Parity Test Network Setup Procedure
+
+We need to generate:
+
+* Parity validator node configs
+* Chain spec
+
+For the Parity integration there is a command line tool available in the parity fork at https://github.com/lab10-coop/parity-ethereum/tree/df-synckeygen-contract/ethcore/engines/hbbft/hbbft_config_generator.
+
+This tool generates node configs and a JSON file for initializing the Genesis Block with HBBFT key generation data for the initial validator set.
+
+On the hbbft branch of the "posdao-contract" repository the "scripts/make_spec_hbbft.js" script reads that JSON file, compiles and initializes the POSDAO contracts and generates a spec_hbbft.json file to start a hbbft test network.
+
+In the "honey-badger-testing" repository there is a Python script at "testnet/setup_testnet.py" which automates the process and copies the relevant files into per-node subdirectories. That repository also contains a handful of scripts to start these validator nodes along with a rpc node.
