@@ -31,3 +31,26 @@ Trying to solve too many problems at the same time leads to chaos and frustratio
 
 > The purpose of a good architecture is to defer decisions, delay decisions. The job of an architect is not to make decisions, the job of an architect is to build a structure that allows decisions to be delayed as long as possible. Why? Because when you delay a decision, you have more information when it comes time to make it.  
 `"Clean Architecture", Robert C. Martin`
+
+## A Word on Developer Productivity
+
+Similar to any creative profession programming requires a myriad of iterations to achieve high quality results. It is therefore critical to remove obstacles to keep developers in the flow.
+
+One key metric is Turnaround Time - the time it takes from changing a line of code to seeing the result of the change. Let us take a look at Turnaround Times with the Parity code base.
+
+Measured in the best-case scenario of a fast desktop(Intel 9900K at 5GHz CPU, M2 SSD), apply appropriate multipliers for your development environment.
+Measurements relate to a single line change to a source file in the "ethcore" crate:
+
+* "cargo build" in the base parity-ethereum folder
+    * 60s
+* "cargo test" in the "ethcore" folder (measured until first test starts)
+    * 25s
+* "cargo test" in a dedicated crate importing "ethcore" (measured until first test starts)
+    * 12s
+
+Studies have shown that Turnaround Times significantly above 10s will make people lose focus and switch to other tasks - seriously impeding creativity and productivity.
+
+The preferred workflow for developing in the Parity code base is therefore test-driven in a dedicated crate importing ethcore and using dependency injection if necessary.
+
+> In discussions with Parity developers it was acknowledged that this is a problem, and the situation has significantly improved, "crate test" still took about 40s early last year(2018), many libraries have been moved out of ethcore into dedicated crates.  
+The workflow recommended by Parity developers was to not compile and run tests locally, but to use "cargo check" and the CI/CD tool pipeline instead, switching to a different task to avoid downtime. Personally I am very much opposed to such a workflow, developers should be running tests on their local machines within a reasonable Turnaround Time of ideally not much more than 10s.
