@@ -49,7 +49,7 @@ In the following sections we describe these interactions with the POSDAO contrac
 
 Needs to contain all information to start with the initial validator set, including KeyGenHistory contract state.
 
-The `hbbft_config_generator` tool included in the Parity hbbft engine implementation generated a JSON data file which is read by `scripts/make_hbbft.js` in the posdao-contracts repository. The generated chain spec file includes the KeyGenHistory contract initialized with all Parts and Acks messages required to generate the required threshold encryption keys.
+For the Parity implementation the `hbbft_config_generator` tool generates a JSON data file which is read by `scripts/make_hbbft.js` in the posdao-contracts repository. The generated chain spec file includes the KeyGenHistory contract initialized with all Parts and Acks messages required to generate the required threshold encryption keys.
 
 ## Phase 1: Regular Block Creation
 
