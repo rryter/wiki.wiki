@@ -54,3 +54,19 @@ The preferred workflow for developing in the Parity code base is therefore test-
 
 > In discussions with Parity developers it was acknowledged that this is a problem, and the situation has significantly improved, "crate test" still took about 40s early last year(2018), many libraries have been moved out of ethcore into dedicated crates.  
 The workflow recommended by Parity developers was to not compile and run tests locally, but to use "cargo check" and the CI/CD tool pipeline instead, switching to a different task to avoid downtime. Personally I am very much opposed to such a workflow, developers should be running tests on their local machines within a reasonable Turnaround Time of ideally not much more than 10s.
+
+## Test-First Approach
+
+The poanetwork hbbft implementation runs very stable in its net simulator environment. A sensible incremental next step will be to make it work in the Parity test environment, producing actual blocks on the Chain.
+
+Focus on setting up an efficient development and test environment first.
+
+* Create a new crate for the hbbft implementation, depending on the ethcore crate.
+* Adjust public visibility of modules in the ethcore crate to enable implementing the Honey Badger Consensus Engine in a dedicated crate.
+* Use dependency injection to instantiate the Engine in ethcore if necessary.
+* Make tests including consensus messages between multiple clients work.
+* Run integration tests as already implemented in the hbbft repository, but in the Parity testing environment.
+
+Apart from providing the fastest Turnaround Times that approach also incentivizes a more modular approach using interfaces rather than accessing ethcore data structures directly. It should also keep the potential for conflict lower compared to implementing the code directly in the ethcore crate.
+
+> Once hbbft works in the Parity test environment as stable as in the hbbft net simulator we can make the next logical step and make it work in the production Parity client environment.
