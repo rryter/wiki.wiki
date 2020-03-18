@@ -110,4 +110,4 @@ Expected side-effects:
 
 * [Parity + hbbft](https://hackmd.io/_Gg__CJCRleryPv8yxC8DA)
 * [Parity + hbbft + POSDAO](https://hackmd.io/xrFBrWiZRHGnZLHGO21y1A)
-            
+* [Integrating Honey Badger BFT into OpenEthereum/Parity](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity)
