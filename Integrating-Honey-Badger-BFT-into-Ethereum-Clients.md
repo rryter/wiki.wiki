@@ -11,16 +11,16 @@ From the perspective of the Ethereum client some of the main requirements are:
     * Messages not sent due to connection issues need to be stored and sent on reconnection
     * Messaging state needs to be persisted for the current block and restored after client shutdown/startup
         * Otherwise nodes rebooting or shut down deliberately (e.g. for updates) will be counted as faulty, potentially blocking chain progress
-    * Full control over block creation
-        * The block is finalized in the instant validators agree on which transactions to include
-    * Key Generation
-        * hbbft requires the validators to negotiate keys for threshold encryption
-            * Needs to be available in the Genesis block
-            * Needs to be re-negotiated before every validator set change
-    * Block generation triggers
-        * No fixed frequency
-        * Validator needs to join if 1/3 of other validators initiated a new block
-        * Validator needs to initiate a new block when transactions are available on the queue
+* Full control over block creation
+    * The block is finalized in the instant validators agree on which transactions to include
+* Key Generation
+    * hbbft requires the validators to negotiate keys for threshold encryption
+        * Needs to be available in the Genesis block
+        * Needs to be re-negotiated before every validator set change
+* Block generation triggers
+    * No fixed frequency
+    * Validator needs to join if 1/3 of other validators initiated a new block
+    * Validator needs to initiate a new block when transactions are available on the queue
 
 # Integrating with POSDAO Contracts
 
