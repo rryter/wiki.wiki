@@ -70,3 +70,28 @@ Focus on setting up an efficient development and test environment first.
 Apart from providing the fastest Turnaround Times that approach also incentivizes a more modular approach using interfaces rather than accessing ethcore data structures directly. It should also keep the potential for conflict lower compared to implementing the code directly in the ethcore crate.
 
 > Once hbbft works in the Parity test environment as stable as in the hbbft net simulator we can make the next logical step and make it work in the production Parity client environment.
+
+## Peer-to-Peer Communication
+
+From the "Parity + hbbft" document:
+
+> Hbbft nodes need to exchange low-latency high-bandwidth targeted (i.e. not gossip or multicast) messages to be efficient. These will need to be direct (or two- or three-hop) connections.
+That networking functionality can either be integrated in Parity itself, or live in a separate crate (see e.g. Hydrabadger).
+In either case, we need to make sure that when the validator set is about to change, the new validators establish connections to each other.
+
+An additional option would be to extend the Parity "Client" interface to allow for direct messaging between peers. This approach has a certain elegance to it. Changing the Client interface, especially adding the necessary peer id as argument to the handle_message() function will come with some challenges. If that is possible without major pain it could very well be worth the effort.
+
+Pros:
+
+* Only one connection/port to peers, handling all necessary messages
+    * Uses existing support for consensus messages in the Client implementation
+
+Cons:
+
+* Client needs to assure connection to other validators
+    * May require adaptations to the Client's current behavior
+* Extensive modifications/optimizations will increase the potential for merge conflicts
+* The Engine interface's handle_message() function does not include the peer id
+    * The peer id is however available on call to on_consensus_packet()
+
+> For the initial test implementation extending the Client may be the most straight-forward approach, while down the line having a dedicated high-performance network communication library may be the optimal route.
