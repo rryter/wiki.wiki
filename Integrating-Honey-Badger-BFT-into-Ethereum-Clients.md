@@ -21,3 +21,16 @@ From the perspective of the Ethereum client some of the main requirements are:
         * No fixed frequency
         * Validator needs to join if 1/3 of other validators initiated a new block
         * Validator needs to initiate a new block when transactions are available on the queue
+
+# Integrating with POSDAO Contracts
+
+For managing validators we need at least two sets of data in a contract on-chain:
+
+* The current set of validators
+* The data to generate threshold encryption keys for the current validators
+
+This data has to be available as soon as Honey Badger BFT starts, usually starting with the Genesis block. It is provided by the ["KeyGenHistory" contract](https://github.com/poanetwork/posdao-contracts/blob/hbbft/contracts/KeyGenHistory.sol).
+
+Unlike Aura hbbft requires two phases per epoch, one phase of regular operation, another for key generation. Only when key generation is finished the next epoch can start, as illustrated in this diagram:
+
+![Honey Badger BFT Epoch transitions](https://github.com/dforsten/docs/blob/master/images/hbbft_epochs.png)
