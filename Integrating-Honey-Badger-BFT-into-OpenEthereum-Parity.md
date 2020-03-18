@@ -29,5 +29,5 @@ Once the Miner initiated sealing the Honey Badger Consensus Engine will attempt 
 
 Trying to solve too many problems at the same time leads to chaos and frustration, especially with a complex code base like Parity. Divide the original problem into smaller sub-problems and solve them in isolation instead!
 
-> The purpose of a good architecture is to defer decisions, delay decisions. The job of an architect is not to make decisions, the job of an architect is to build a structure that allows decisions to be delayed as long as possible. Why? Because when you delay a decision, you have more information when it comes time to make it. 
+> The purpose of a good architecture is to defer decisions, delay decisions. The job of an architect is not to make decisions, the job of an architect is to build a structure that allows decisions to be delayed as long as possible. Why? Because when you delay a decision, you have more information when it comes time to make it.
 `"Clean Architecture", Robert C. Martin`
