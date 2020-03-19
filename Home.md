@@ -82,4 +82,4 @@ The following pages explain how we integrate Honey Badger BFT into EVM clients l
 
 ### Contribute to the main net consensus algorithm
 
-You can help us get LUKSO of the ground, by contributing to the [Honey Badger BFT (HBBFT) consensus development](https://github.com/poanetwork/hbbft), that we are developing together with [POA.network](https://github.com/poanetwork). Feel free to [pick an issue](https://github.com/poanetwork/hbbft/issues) and join our [discord community](https://discord.gg/E2rJPP4).
+You can help us get LUKSO of the ground, by contributing to the, which we are developing together with [POA.network](https://github.com/poanetwork) and [artis.eco](https://github.com/lab10-coop/honey-badger-testing). Feel free to [pick an issue](https://github.com/poanetwork/hbbft/issues) and join our [discord community](https://discord.gg/E2rJPP4).
