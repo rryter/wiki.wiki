@@ -6,4 +6,4 @@
 
 **HBBFT development**
 * [General integration into Ethereum Clients](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-Ethereum-Clients)
-* [Integration OpenEthereum/Parity](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity)
+* [Integration into OpenEthereum/ Parity](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity)
