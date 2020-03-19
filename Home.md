@@ -73,6 +73,13 @@ LRC's, or LIP's should initially be in draft status, when added to the `LIPs` fo
 
 We are currently not adding additional validators, but might open that up in the future again.
 
+## HBBFT development
+
+The following pages explain how we integrate Honey Badger BFT into EVM clients like OpenEthereum/Parity.
+
+- [Integrating Honey Badger BFT into Ethereum Clients](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-Ethereum-Clients)
+- [Integrating Honey Badger BFT into OpenEthereum Parity](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity)
+
 ### Contribute to the main net consensus algorithm
 
 You can help us get LUKSO of the ground, by contributing to the [Honey Badger BFT (HBBFT) consensus development](https://github.com/poanetwork/hbbft), that we are developing together with [POA.network](https://github.com/poanetwork). Feel free to [pick an issue](https://github.com/poanetwork/hbbft/issues) and join our [discord community](https://discord.gg/E2rJPP4).
