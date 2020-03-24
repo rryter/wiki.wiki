@@ -100,14 +100,15 @@ Expected side-effects:
 
 * The [Rust hbbft crate](https://github.com/poanetwork/hbbft)
     * Using a [Rust threshold encryption](https://github.com/poanetwork/threshold_crypto) library          
-* [Parity including the hbbft Engine](https://github.com/lab10-coop/parity-ethereum)
+* [OpenEthereum including the hbbft Engine](https://github.com/artis-eco/openethereum)
     * Use the `df-synckeygen-contract` branch for most current code
 * The [POSDAO contracts repository](https://github.com/poanetwork/posdao-contracts)
     * Use the `hbbft` branch
-* The Honey Badger BFT Parity [Test Network setup and testing](https://github.com/lab10-coop/honey-badger-testing) repository
+* The Honey Badger BFT OpenEthereum [Test Network setup and testing](https://github.com/lab10-coop/honey-badger-testing) repository
+* The ARTIS [Honey Badger BFT test network](https://github.com/artis-eco/hbbft1)
 
 # Relevant Documents
 
 * [Parity + hbbft](https://hackmd.io/_Gg__CJCRleryPv8yxC8DA)
 * [Parity + hbbft + POSDAO](https://hackmd.io/xrFBrWiZRHGnZLHGO21y1A)
-* [Integrating Honey Badger BFT into OpenEthereum/Parity](https://github.com/lukso-network/wiki/wiki/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity)
+* [Integrating Honey Badger BFT into OpenEthereum](https://github.com/artis-eco/wiki/wiki/Integrating-Honey-Badger-BFT-into-the-OpenEthereum-Client)
