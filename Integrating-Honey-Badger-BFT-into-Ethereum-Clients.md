@@ -1,6 +1,6 @@
 # Integrating with hbbft
 
-[hbbft](https://github.com/poanetwork/hbbft) is a library written in Rust implementing the [Honey Badger BFT Consensus Protocol](https://eprint.iacr.org/2016/199.pdf).
+[HBBFT](https://github.com/poanetwork/hbbft) is a library written in Rust implementing the [Honey Badger BFT Consensus Protocol](https://eprint.iacr.org/2016/199.pdf).
 It differs substantially from other consensus protocols available in the OpenEthereum/Parity and go-ethereum clients.
 
 From the perspective of the Ethereum client some of the main requirements are:
@@ -31,7 +31,7 @@ For managing validators we need at least two sets of data in a contract on-chain
 
 This data has to be available as soon as Honey Badger BFT starts, usually starting with the Genesis block. It is provided by the ["KeyGenHistory" contract](https://github.com/poanetwork/posdao-contracts/blob/hbbft/contracts/KeyGenHistory.sol).
 
-Unlike Aura hbbft requires two phases per epoch, one phase of regular operation, another for key generation. Only when key generation is finished the next epoch can start, as illustrated in this diagram:
+Unlike AuRa, HBBFT requires two phases per epoch, one phase of regular operation, another for key generation. Only when key generation is finished the next epoch can start, as illustrated in this diagram:
 
 ![Honey Badger BFT Epoch transitions](https://github.com/dforsten/docs/blob/master/images/hbbft_epochs.png)
 
@@ -55,17 +55,19 @@ For the Parity implementation the `hbbft_config_generator` tool generates a JSON
 
 The `pendingValidators` set returned by the `ValidatorSet` contract is empty in this phase, while the current validator set produces blocks according to the rules set in the chain spec.
 
-All clients call `BlockReward` and `Randomness` contracts for every block (as system call).
+All clients call `BlockReward` and `Random` contracts for every block (as system calls). More specifically:
 
-**TBD**: Which functions specifically should be called in these contracts?
+* `BlockRewardHbbft` contract: `reward()` should be called by the system when a block is finalized. If it happens to be the one that signifies the start of the transition to a new epoch then the upcoming validators (`pendingValidators`) are also elected via a call to `newValidatorSet()` function of `validatorSet` contract.
+
+*`RandomHbbft` contract: `currentSeed()` returns the current random seed and can be called by all clients.
 
 Expected side-effects:
 
-* The calls to `BlockReward` and/or `Randomness` contracts should check if a new pending validator set should be selected.
+* The calls to `BlockReward` contract should check if a new pending validator set should be selected.
 
-For all clients, not only current validators, to be able to call the Randomness contract the random number has to be stored with the block (possibly in the block header).
+For all clients, not only current validators, to be able to call the `RandomHbbft` contract the random number has to be stored with the block (possibly in the block header).
 
-Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by checking the `isValidator` mapping of the `ValidatorSet` contract.
+Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by checking the `isPendingValidator` view function of the `ValidatorSet` contract.
 
 ## Transition 1: Start KeyGen
 
@@ -73,7 +75,7 @@ Triggered by: The calls to the `BlockReward` contract, when the conditions to in
 
 Expected side-effects:
 
-* Pending validators are selected from the candidate validator pool
+* The pending validators are selected from the candidate validator pool
 * The `pendingValidators` call will return the list of pending validators at this point and through phase 2
 
 ## Phase 2: KeyGen
@@ -84,17 +86,14 @@ Candidate validators detect that they are chosen into the pending validator set 
 
 Triggered by: The Parity client when the hbbft engine has enough information to generate the threshold encryption keys.
 
-All Parity clients use system calls to call a function in the `ValidatorSet` contract to make the pending validators the current validators.
-
-**TBD**: Which functions specifically should be called?
-finalizeChange() should be called
+All Parity clients make a system call to the `finalizeChange()` function in the `ValidatorSet` contract to make the pending validators the current validators.
 
 Expected side-effects:
 
-* The current active validators need to be replaced with the `pendingValidators`
-* The `pendingValidators` set must be cleared
-* The `KeyGenHistory` contract data has to be cleared
-* The epoch counters should be incremented
+* The current active validators need to be replaced with the `pendingValidators`.
+* The `pendingValidators` set must be cleared.
+* The `KeyGenHistory` contract data has to be cleared.
+* The epoch counters i.e. `stakingEpoch` and `stakingEpochStartBlock` should be incremented.
 
 # Relevant Repositories
 
