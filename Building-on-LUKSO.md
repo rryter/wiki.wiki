@@ -4,7 +4,7 @@ If you simply want to play around with smart contracts, you can use a wallet ext
 
 ## Faucet
 
-The [L14 Faucet](http://faucet.l14.lukso.network) allows you to retrieve 10 LYX for your development. simply enter your address, and they should appear within a few seconds on your account.
+The [L14 Faucet](http://faucet.l14.lukso.network) allows you to retrieve 5 LYX for your development. simply enter your address, and they should appear within a few seconds on your account.
 
 ## Using Remix to deploy smart contracts
 
