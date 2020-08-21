@@ -24,7 +24,7 @@ Not included compared to Ethereum mainnet:
 
 ### Building on the "L14" testnet
 
-To build on L14 you can [run a node on your own](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node), or connect to our RPC endoint directly: http://rpc.l14.lukso.network:8545.
+To build on L14 you can [run a node on your own](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node), or connect to our RPC endoint directly: https://rpc.l14.lukso.network.
 
 If you want to simply play around, you can follow [the building on LUKSO guide](https://github.com/lukso-network/wiki/wiki/Building-on-LUKSO).
 
@@ -44,7 +44,7 @@ Links:
 
 ### L14 Validator Apps
 
-The following apps require [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn), or [Nifty wallet](https://chrome.google.com/webstore/detail/nifty-wallet/jbdaocneiiinmjbjlgalhcelgbejmnid) and connect to [http://rpc.l14.lukso.network:8545](http://rpc.l14.lukso.network:8545):
+The following apps require [MetaMask](https://chrome.google.com/webstore/detail/metamask/nkbihfbeogaeaoehlefnkodbefgpgknn), or [Nifty wallet](https://chrome.google.com/webstore/detail/nifty-wallet/jbdaocneiiinmjbjlgalhcelgbejmnid) and connect to [https://rpc.l14.lukso.network](https://rpc.l14.lukso.network):
 - [Testnet Validators](http://validators.l14.lukso.network)
 - [Testnet Voting App](http://voting.l14.lukso.network)
 
