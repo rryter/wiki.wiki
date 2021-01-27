@@ -125,3 +125,15 @@ Make sure you select the correct namespace and name of the perviously installed 
 ```
 helm upgrade lukso lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
+
+# Validate Setup
+```
+curl -I https://ipfs.lukso.network/ipfs/QmdmZ6cvZ2F8ypY4mg8qa34nGVQpShukDZTuiU6QzA8VxV
+HTTP/2 200
+...
+```
+
+```
+curl -X POST "https://ipfs.lukso.network/api/v0/add"
+{"Message":"error reading request: request Content-Type isn't multipart/form-data"}
+```
