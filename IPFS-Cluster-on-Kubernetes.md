@@ -4,7 +4,8 @@
 # Setup from scratch
 - `helm repo add lukso-helm-charts https://lukso-helm-charts.storage.googleapis.com`
 - `touch confmap-secret.yaml`
-- paste contents below
+
+Paste content below into `confmap-secret.yaml`:
 
 ```yaml
 # confmap-secret.yaml
@@ -32,7 +33,7 @@ To generate the values for `bootstrap_peer_id` and `bootstrap_peer_priv_key`, in
 - `ipfs-key | base64` (MacOS)
 - `ipfs-key | base64 -w 0` (Linux)
 
-Copy the id into the `values.yaml` file. I.e:
+Copy the content below into the `values.yaml` file and substitute the value accordingly.
 ```yaml
 ...
 bootstrap:
@@ -48,10 +49,6 @@ Then copy the private key value and run the following with it:
 Copy the output into the `confmap-secret.yaml` file.
 
 ## Configuration
-
-- Make sure the `certificates.gateway.domain` is correct
-- Make sure the global IP address has the correct name
-- Ensure the DNS settings are completely propagated
 - `touch values.yaml`
 - paste contents below
 - fill in the correct values
@@ -67,8 +64,11 @@ certificates:
 
 ingress:
   nameOfGlobalIP: exampleName
-
 ```
+
+- Make sure the `certificates.gateway.domain` is correct
+- Make sure the global IP address has the correct name
+- Ensure the DNS settings are completely propagated
 ## Initial Deployment
 ```
 kubectl create namespace prod
