@@ -63,7 +63,7 @@ bootstrap:
 certificates:
   gateway:
     name: exampleName
-    domain: ipfs.example.com
+    domain: example.com
 
 ingress:
   nameOfGlobalIP: exampleName
