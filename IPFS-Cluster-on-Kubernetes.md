@@ -4,6 +4,7 @@
 # Setup from scratch
 - `helm repo add lukso-helm-charts https://lukso-helm-charts.storage.googleapis.com`
 - `touch confmap-secret.yaml`
+- paste contents below
 
 ```yaml
 # confmap-secret.yaml
@@ -48,11 +49,12 @@ Copy the output into the `confmap-secret.yaml` file.
 
 ## Configuration
 
-- Make sure the `managedcertificates` are matching the domain.
+- Make sure the `certificates.gateway.domain` is correct
 - Make sure the global IP address has the correct name
 - Ensure the DNS settings are completely propagated
 - `touch values.yaml`
-- copy and paste below yaml into `values.yaml` and fill in the correct values
+- paste contents below
+- fill in the correct values
 
 ```yaml
 bootstrap:
@@ -72,6 +74,10 @@ ingress:
 kubectl create namespace prod
 helm install {{ releaseName }} lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
+
+:warning: One needs to be patient here, it can take up to 20 minutes until the certificates and the ingress are working properly.
+
+:construction: On the very first start of the pods they yet crash, simply deleting the crashed pod solves the problem.
 
 For example:
 ```
@@ -102,8 +108,8 @@ lukso-ipfs-cluster-ingress      Ingress
 ```
 ipfs.twy.gmbh	/*	                k8s-be-31038--2f38519e29c6dda7        # $1
 ipfs.twy.gmbh	/	                k8s-be-31038--2f38519e29c6dda7
-ipfs.twy.gmbh	/api/v0/add	        k8s-be-31200--2f38519e29c6dda7        # $2
-ipfs.twy.gmbh	/api/v0/block	    k8s-be-31200--2f38519e29c6dda7
+ipfs.twy.gmbh	/api/v0/add         k8s-be-31200--2f38519e29c6dda7        # $2
+ipfs.twy.gmbh	/api/v0/block       k8s-be-31200--2f38519e29c6dda7
 ```
 ### Update the health-checks
 Copy the `k8s-be-xxxxx--2f38519e29c6dda7` string and subsitute `$1` respectively `$2` with it.
@@ -113,10 +119,6 @@ Copy the `k8s-be-xxxxx--2f38519e29c6dda7` string and subsitute `$1` respectively
 
 ## Enable CDN:
 - `gcloud compute backend-services update {{ $1 }} --cache-mode=USE_ORIGIN_HEADERS --enable-cdn`
-
-:warning: One needs to be patient here, it can take up to 20 minutes until the certificates and the ingress are working properly.
-
-:construction: On the very first start of the pods they yet crash, simply deleting the crashed pod solves the problem.
 
 ## Updating Deployment
 Make sure you select the correct namespace and name of the perviously installed release.
