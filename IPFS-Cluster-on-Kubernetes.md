@@ -138,7 +138,7 @@ curl -X POST "https://ipfs.lukso.network/api/v0/add"
 {"Message":"error reading request: request Content-Type isn't multipart/form-data"}
 ```
 
-It's important that the `ipfs-cluster-ctl id` command returns the correct amount of peers. It should be `# of replicas -1`.
+It's important that the `ipfs-cluster-ctl id` command returns the correct amount of peers. <br> It should be `# of replicas -1`.
 ````
 kubectl exec -n prod --stdin --tty lukso-ipfs-cluster-0 -c ipfs-cluster  -- /bin/sh
 / # ipfs-cluster-ctl id
