@@ -106,10 +106,10 @@ lukso-ipfs-cluster-ingress      Ingress
 - Goto `Network Services` - `Load balancing`.
 - You should see something along the lines of this:
 ```
-ipfs.twy.gmbh	/*	                k8s-be-31038--2f38519e29c6dda7        # $1
-ipfs.twy.gmbh	/	                k8s-be-31038--2f38519e29c6dda7
-ipfs.twy.gmbh	/api/v0/add         k8s-be-31200--2f38519e29c6dda7        # $2
-ipfs.twy.gmbh	/api/v0/block       k8s-be-31200--2f38519e29c6dda7
+example.com     /*                  k8s-be-31038--2f38519e29c6dda7        # $1
+example.com     /                   k8s-be-31038--2f38519e29c6dda7
+example.com     /api/v0/add         k8s-be-31200--2f38519e29c6dda7        # $2
+example.com     /api/v0/block       k8s-be-31200--2f38519e29c6dda7
 ```
 ### Update the health-checks
 Copy the `k8s-be-xxxxx--2f38519e29c6dda7` string and subsitute `$1` respectively `$2` with it.
