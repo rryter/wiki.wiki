@@ -2,43 +2,11 @@
 
 
 # Setup from scratch
-
-- `git clone https://github.com/lukso-network/backend-ipfs.git`
-- Create a file called `confmap-secret.yaml` within the folder `templates`
-
-## Cluster Secret
-To generate the cluster_secret value which is to be stored in `confmap-secret.yaml`, run the following and insert the output in the appropriate place:
-
-- `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64` (MacOS)
-- `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64 -w 0 -` (Linux)
-
-## Bootstrap Peer ID and Private Key
-
-To generate the values for `bootstrap_peer_id` and `bootstrap_peer_priv_key`, install [ipfs-key](https://github.com/whyrusleeping/ipfs-key) and then run the following:
-
-- `ipfs-key | base64` (MacOS)
-- `ipfs-key | base64 -w 0` (Linux)
-
-Copy the id into the `configmap-env.yaml` file. I.e:
-```yaml
-# configmap-env.yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: env-config
-data:
-  bootstrap-peer-id: <INSERT_PEER_ID>
-```
-
-Then copy the private key value and run the following with it:
-
-- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64` (MacOS)
-- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64 -w 0 -` (Linux)
-
-Copy the output to the `confmap-secret.yaml` file.
+- `helm repo add lukso-helm-charts https://lukso-helm-charts.storage.googleapis.com`
+- `touch confmap-secret.yaml`
 
 ```yaml
-# secret.yaml
+# confmap-secret.yaml
 apiVersion: v1
 kind: Secret
 metadata:
@@ -49,21 +17,65 @@ data:
   bootstrap-peer-priv-key: <INSERT_KEY>
 ```
 
+## Cluster Secret
+To generate the cluster_secret value which is to be stored in `confmap-secret.yaml`, run the following
+
+- `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64` (MacOS)
+- `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64 -w 0 -` (Linux)
+
+ Insert the output at the `cluster-secret` key.
+## Bootstrap Peer ID and Private Key
+
+To generate the values for `bootstrap_peer_id` and `bootstrap_peer_priv_key`, install [ipfs-key](https://github.com/whyrusleeping/ipfs-key) and then run the following:
+
+- `ipfs-key | base64` (MacOS)
+- `ipfs-key | base64 -w 0` (Linux)
+
+Copy the id into the `values.yaml` file. I.e:
+```yaml
+...
+bootstrap:
+  id: <INSERT_PEER_ID>
+...
+```
+
+Then copy the private key value and run the following with it:
+
+- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64` (MacOS)
+- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64 -w 0 -` (Linux)
+
+Copy the output into the `confmap-secret.yaml` file.
+
 ## Configuration
 
-- Go through the `values.yaml` and adjust the settings to fit your needs.
 - Make sure the `managedcertificates` are matching the domain.
 - Make sure the global IP address has the correct name
 - Ensure the DNS settings are completely propagated
+- `touch values.yaml`
+- copy and paste below yaml into `values.yaml` and fill in the correct values
 
+```yaml
+bootstrap:
+  id: exampleID
+
+certificates:
+  gateway:
+    name: exampleName
+    domain: ipfs.example.com
+
+ingress:
+  nameOfGlobalIP: exampleName
+
+```
 ## Initial Deployment
 ```
-helm install -n prod {{ releaseName }} .
+kubectl create namespace prod
+helm install {{ releaseName }} lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
 
 For example:
 ```
-helm install -n prod lukso .
+helm install lukso lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
 
 This will result in the following objects under "Services and Ingress":
@@ -82,6 +94,26 @@ lukso-ipfs-cluster-ingress      Ingress
                                                 example.com/api/v0/object/data 
                                                 example.com/api/v0/object/get 
 ```
+
+## Fix the ingress health-checks:
+
+- Goto `Network Services` - `Load balancing`.
+- You should see something along the lines of this:
+```
+ipfs.twy.gmbh	/*	                k8s-be-31038--2f38519e29c6dda7        # $1
+ipfs.twy.gmbh	/	                k8s-be-31038--2f38519e29c6dda7
+ipfs.twy.gmbh	/api/v0/add	        k8s-be-31200--2f38519e29c6dda7        # $2
+ipfs.twy.gmbh	/api/v0/block	    k8s-be-31200--2f38519e29c6dda7
+```
+### Update the health-checks
+Copy the `k8s-be-xxxxx--2f38519e29c6dda7` string and subsitute `$1` respectively `$2` with it.
+
+- `gcloud compute health-checks update http {{ $1 }} --request-path=/ipfs/QmNtZbtuRGoPP51FsAfixK81y1HVD41ifeqkR5DprCtZZF`
+- `gcloud compute health-checks update http {{ $2 }} --request-path=/api/v0/pin/ls`
+
+## Enable CDN:
+- `gcloud compute backend-services update {{ $1 }} --cache-mode=USE_ORIGIN_HEADERS --enable-cdn`
+
 :warning: One needs to be patient here, it can take up to 20 minutes until the certificates and the ingress are working properly.
 
 :construction: On the very first start of the pods they yet crash, simply deleting the crashed pod solves the problem.
@@ -89,9 +121,5 @@ lukso-ipfs-cluster-ingress      Ingress
 ## Updating Deployment
 Make sure you select the correct namespace and name of the perviously installed release.
 ```
-helm upgrade -n prod lukso .
+helm upgrade lukso lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
-
-## Monitoring
-
-TBD
