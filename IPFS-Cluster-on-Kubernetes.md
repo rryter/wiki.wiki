@@ -25,53 +25,42 @@ To generate the cluster_secret value which is to be stored in `confmap-secret.ya
 - `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64` (MacOS)
 - `od  -vN 32 -An -tx1 /dev/urandom | tr -d ' \n' | base64 -w 0 -` (Linux)
 
- Insert the output at the `cluster-secret` key.
+ Replace `<INSERT_SECRET>` with the output from above.
 ## Bootstrap Peer ID and Private Key
+- `touch values.yaml`
+- Paste the following content into `values.yaml`
 
-To generate the values for `bootstrap_peer_id` and `bootstrap_peer_priv_key`, install [ipfs-key](https://github.com/whyrusleeping/ipfs-key) and then run the following:
-
-- `ipfs-key | base64` (MacOS)
-- `ipfs-key | base64 -w 0` (Linux)
-
-Copy the content below into the `values.yaml` file and substitute the value accordingly.
 ```yaml
-...
 bootstrap:
   id: <INSERT_PEER_ID>
-...
-```
-
-Then copy the private key value and run the following with it:
-
-- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64` (MacOS)
-- `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64 -w 0 -` (Linux)
-
-Copy the output into the `confmap-secret.yaml` file.
-
-## Configuration
-- `touch values.yaml`
-- paste contents below
-- fill in the correct values
-
-```yaml
-bootstrap:
-  id: exampleID
 
 certificates:
   gateway:
-    name: exampleName
-    domain: example.com
+    name: <INSERT_NAME_OF_DOMAIN>
+    domain: <INSERT_DOMAIN>
 
 ingress:
-  nameOfGlobalIP: exampleName
+  nameOfGlobalIP: <INSERT_NAME_OF_GLOBAL_IP>
 ```
 
-- Make sure the `certificates.gateway.domain` is correct
+- Install [ipfs-key](https://github.com/whyrusleeping/ipfs-key)
+- Generate the values for `bootstrap_peer_id` and `bootstrap_peer_priv_key`
+  - `ipfs-key | base64` (MacOS)
+  - `ipfs-key | base64 -w 0` (Linux)
+- Replace `<INSERT_PEER_ID>` with the ID of the generated key.
+- Copy the private key value and run the following with it:
+  - `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64` (MacOS)
+  - `echo "<INSERT_PRIV_KEY_VALUE_HERE>" | base64 -w 0 -` (Linux)
+- Replace `<INSERT_KEY>` with the output from above
+
+## Configuration
+- Make sure the `certificates.gateway.domain` in `values.yaml` is correct
 - Make sure the global IP address has the correct name
-- Ensure the DNS settings are completely propagated
+- Ensure the DNS settings are propagated
 ## Initial Deployment
+
+The following command will be used: 
 ```
-kubectl create namespace prod
 helm install {{ releaseName }} lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
 ```
 
@@ -80,9 +69,8 @@ helm install {{ releaseName }} lukso-helm-charts/ipfs-cluster -f values.yaml -n 
 :construction: On the very first start of the pods they yet crash, simply deleting the crashed pod solves the problem.
 
 For example:
-```
-helm install lukso lukso-helm-charts/ipfs-cluster -f values.yaml -n prod
-```
+- `kubectl create namespace prod`
+- `helm install lukso lukso-helm-charts/ipfs-cluster -f values.yaml -n prod`
 
 This will result in the following objects under "Services and Ingress":
 ```
