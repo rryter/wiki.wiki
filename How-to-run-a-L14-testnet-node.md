@@ -1,6 +1,6 @@
 ## Installing the node
 
-Install a parity node `> 2.2.7-stable` as [described here](https://openethereum.github.io//Setup.html).
+Install a parity node `> 2.2.7-stable` as [described here](https://openethereum.github.io/Setup.html).
 
 LUKSO L14 test-network requires most of [Constantinople transitions](https://blog.ethereum.org/2019/02/22/ethereum-constantinople-st-petersburg-upgrade-announcement/), this means you need to at least run parity > 2.2.7-stable.
 
