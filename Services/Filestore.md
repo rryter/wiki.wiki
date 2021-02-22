@@ -1,6 +1,6 @@
 We are providing a publicly available `upload` endpoint for static files of up to `100 MB`:
 
-- ![POST](https://img.shields.io/badge/-POST-green "POST") [https://upload.filestore.lukso.network/upload](https://upload.filestore.lukso.network/upload)
+- [POST] [https://upload.filestore.lukso.network/upload](https://upload.filestore.lukso.network/upload)
 
 ## Example with upload progress
 
