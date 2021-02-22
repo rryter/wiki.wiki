@@ -1,0 +1,7 @@
+---
+Consensus/Integrating-Honey-Badger-BFT-into-Ethereum-Clients.md: Consensus/Integrating
+  into-Ethereum-Clients.md
+Consensus/Integrating into-Ethereum-Clients.md: Consensus/Integrating into Ethereum-Clients.md
+Consensus/Integrating-Honey-Badger-BFT-into-OpenEthereum-Parity.md: Consensus/Integrating
+  intoOpenEthereum-Parity.md
+Consensus/Integrating intoOpenEthereum-Parity.md: Consensus/Integrating into OpenEthereum-Parity.md
