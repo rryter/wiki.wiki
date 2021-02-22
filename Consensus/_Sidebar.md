@@ -1,6 +1,6 @@
-- [Home](/)
+- [Home](Home)
 
 **Consensus**
 
-- [General integration into Ethereum Clients](/Consensus/Integrating-into-Ethereum-Clients.md)
-- [Integration into OpenEthereum/ Parity](/Consensus/Integrating-into-OpenEthereum-Parity.md)
+- [General integration into Ethereum Clients](Integrating-into-Ethereum-Clients)
+- [Integration into OpenEthereum/ Parity](Integrating-into-OpenEthereum-Parity)

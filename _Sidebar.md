@@ -15,4 +15,4 @@
 
 **Consensus**
 
-- [HBBFT development](Consensus.md)
+- [HBBFT development](Consensus)
