@@ -1,18 +1,18 @@
-- [Home](/)
-- [Building on LUKSO](/Building-on-LUKSO.md)
+- [Home](Home)
+- [Building on LUKSO](Building-on-LUKSO)
 
 **Networks**
 
-- [L14 Test-Network](/Networks/L14-Testnet/Home.md)
-- [L16 Test-Network](/Networks/L16-Testnet/Home.md)
-- [Mainnet](/Networks/Mainnet/Home.md)
+- [L14 Test-Network](L14-Testnet)
+- [L16 Test-Network](L16-Testnet)
+- [Mainnet](Mainnet)
 
 **Services**
 
-- [ERC-725-Cache](/Services/ERC725-Cache.md)
-- [IPFS](/Services/IPFS.md)
-- [Filestore](/Services/Filestore.md)
+- [ERC-725-Cache](ERC725-Cache)
+- [IPFS](IPFS)
+- [Filestore](Filestore)
 
 **Consensus**
 
-- [HBBFT development](/Consensus/Home.md)
+- [HBBFT development](Consensus.md)
