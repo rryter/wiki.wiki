@@ -27,8 +27,8 @@ Don't forget to get LYX in the [L14 faucet](http://faucet.l14.lukso.network).
 
 Links:
 
-- [Building on LUKSO](https://github.com/lukso-network/wiki/wiki/Building-on-LUKSO)
-- [How to run the L14 testnet](https://github.com/lukso-network/wiki/wiki/How-to-run-a-L14-testnet-node)
+- [Building on LUKSO](Building-on-LUKSO)
+- [How to run the L14 testnet](How-to-run-a-L14-testnet-node)
 - [Testnet Blockexplorer](https://blockscout.com/lukso/l14)
 - [Testnet Faucet](http://faucet.l14.lukso.network)
 - [Solidity Documentation](https://solidity.readthedocs.io/en/latest/)
