@@ -4,20 +4,53 @@ We are providing a publicly available `upload` endpoint for static files of up t
 
 ## Example with upload progress
 
-```javascript
-axios
-  .post("https://upload.filestore.lukso.network/upload", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-    onUploadProgress: (progress) => {
-      console.log(progress);
-    },
-  })
-  .then((response) => {
-    console.log("Success =>", response);
-  })
-  .catch((error) => {
-    console.log("Error =>", error.toJSON());
-  });
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Progress Exapmle</title>
+  </head>
+  <body>
+    <p>Press F12 and open the console</p>
+    <form
+      method="post"
+      enctype="multipart/form-data"
+      style="background: gainsboro; padding: 10px; width: 400px"
+    >
+      <input type="file" name="file" />
+      <input type="submit" value="Upload File" name="submit" />
+    </form>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/axios@0.21.1/dist/axios.min.js"></script>
+  <script>
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData();
+      const file = document.querySelector("input");
+      formData.append("file", file.files[0]);
+
+      axios
+        .post("https://upload.filestore.lukso.network/upload", formData, {
+          headers: { "Content-Type": "multipart/form-data" },
+          onUploadProgress: (progress) => {
+            console.log(progress);
+          },
+        })
+        .then((response) => {
+          console.log("Success ========>", response);
+        })
+        .catch((error) => {
+          console.log("Error ========>", error.toJSON());
+        });
+    });
+  </script>
+</html>
 ```
 
 ## Access to the files
