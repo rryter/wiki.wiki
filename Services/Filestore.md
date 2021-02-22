@@ -55,8 +55,4 @@ We are providing a publicly available `upload` endpoint for static files of up t
 
 ## Access to the files
 
-https://filestore.lukso.network/${random-string}
-
-## Example
-
-Have a look at the complete Example
+`https://filestore.lukso.network/${hash-of-uploaded-file}`
