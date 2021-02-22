@@ -1,5 +1,3 @@
-# Mainnet
-
 To be announced.
 
 ## Architecture
