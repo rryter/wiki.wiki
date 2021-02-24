@@ -57,7 +57,7 @@ We are providing a publicly available `upload` endpoint for static files of up t
 
 ## Access to the files
 
-The uploaded files are are retrievable via the following URL:
+The uploaded files are are retrievable via the following URL:<br/>
 `https://filestore.lukso.network/${hash-of-uploaded-file}.${file-type}` eg. <br/>
 `https://filestore.lukso.network/QmaxUt9SirznVvEEcXPHy3VoNwNieaeZPKdAr7qyg7hKMS.png`
 
