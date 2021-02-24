@@ -2,6 +2,11 @@ We are providing a publicly available `upload` endpoint for static files of up t
 
 - ![POST](https://img.shields.io/badge/-POST-green "POST") [https://upload.filestore.lukso.network/upload](https://upload.filestore.lukso.network/upload)
 
+```bash
+curl --location --request POST 'https://upload.filestore.lukso.network/upload' \
+--form 'file=@"/{path}/{to}/{image}.jpg"'
+```
+
 ## Example with upload progress
 
 ```html
@@ -55,7 +60,7 @@ We are providing a publicly available `upload` endpoint for static files of up t
 </html>
 ```
 
-## Access to the files
+## Access to the Files
 
 The uploaded files are are retrievable via the following URL:<br/>
 `https://filestore.lukso.network/${hash-of-uploaded-file}.${file-type}` eg. <br/>
