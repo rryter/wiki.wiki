@@ -2,6 +2,8 @@ We are providing a publicly available `upload` endpoint for static files of up t
 
 - ![POST](https://img.shields.io/badge/-POST-green "POST") [https://upload.filestore.lukso.network/upload](https://upload.filestore.lukso.network/upload)
 
+The hash of the file is the same, as if it was uploaded to [IPFS](IPFS), with the exception, that we need to provide the file-type, so that the browser can know how to handle it.
+
 ```bash
 curl --location --request POST 'https://upload.filestore.lukso.network/upload' \
 --form 'file=@"/{path}/{to}/{image}.jpg"'
@@ -65,5 +67,3 @@ curl --location --request POST 'https://upload.filestore.lukso.network/upload' \
 The uploaded files are are retrievable via the following URL:<br/>
 `https://filestore.lukso.network/${hash-of-uploaded-file}.${file-type}` eg. <br/>
 `https://filestore.lukso.network/QmaxUt9SirznVvEEcXPHy3VoNwNieaeZPKdAr7qyg7hKMS.png`
-
-The hash of the file is the same, as if it was uploaded to [IPFS](IPFS), with the exception, that we need to provide the file-type, so that the browser can know how to handle it.
