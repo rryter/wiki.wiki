@@ -58,6 +58,7 @@ We are providing a publicly available `upload` endpoint for static files of up t
 ## Access to the files
 
 The uploaded files are are retrievable via the following URL:
-`https://filestore.lukso.network/${hash-of-uploaded-file}.${file-type}` eg. `https://filestore.lukso.network/QmaxUt9SirznVvEEcXPHy3VoNwNieaeZPKdAr7qyg7hKMS.png`
+`https://filestore.lukso.network/${hash-of-uploaded-file}.${file-type}` eg. <br/>
+`https://filestore.lukso.network/QmaxUt9SirznVvEEcXPHy3VoNwNieaeZPKdAr7qyg7hKMS.png`
 
 The hash of the file is the same, as if it was uploaded to [IPFS](IPFS), with the exception, that we need to provide the file-type, so that the browser can know how to handle it.
