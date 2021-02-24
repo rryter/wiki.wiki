@@ -45,7 +45,7 @@ We are providing a publicly available `upload` endpoint for static files of up t
         .then((response) => {
           console.log("Success ========>", response);
           console.log("You can access the file here:");
-          console.log(response.data.imageUrl});
+          console.log(response.data.imageUrl);
         })
         .catch((error) => {
           console.log("Error ========>", error.toJSON());
